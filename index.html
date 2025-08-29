@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiago Estevão - Portfólio</title>
+    <style>
+        /* Reset básico para padronizar os estilos */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Estilos gerais do corpo da página */
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Container principal para centralizar o conteúdo */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Estilos do cabeçalho */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Navegação principal */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Logo/nome no cabeçalho */
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #764ba2;
+        }
+
+        /* Menu de navegação */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        /* Links do menu */
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        /* Hover nos links do menu */
+        .nav-menu a:hover {
+            color: #764ba2;
+        }
+
+        /* Conteúdo principal */
+        main {
+            margin-top: 80px;
+            padding: 2rem 0;
+        }
+
+        /* Seções do conteúdo */
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            margin: 2rem 0;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: none; /* Inicialmente ocultas */
+        }
+
+        /* Seção ativa (visível) */
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        /* Animação de fade in */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Títulos das seções */
+        .section h2 {
+            color: #764ba2;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Parágrafos */
+        .section p {
+            margin-bottom: 1rem;
+            text-align: justify;
+            font-size: 1.1rem;
+        }
+
+        /* Seção inicial (home) */
+        .home {
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        /* Título principal */
+        .home h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #764ba2;
+        }
+
+        /* Subtítulo */
+        .home .subtitle {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        /* Lista de hobbies */
+        .hobbies {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* Itens de hobby */
+        .hobby-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        /* Hover nos hobbies */
+        .hobby-item:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Lista de formação */
+        .education-item {
+            background: #f8f9fa;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        /* Títulos na formação */
+        .education-item h3 {
+            color: #764ba2;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Projetos do portfólio */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Itens do portfólio */
+        .portfolio-item {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+
+        /* Hover nos projetos */
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Formulário de contato */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Labels do formulário */
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #764ba2;
+        }
+
+        /* Inputs do formulário */
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e9ecef;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        /* Focus nos inputs */
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Textarea específico */
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        /* Botão de envio */
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        /* Hover no botão */
+        .btn-submit:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Responsividade para tablets */
+        @media (max-width: 768px) {
+            .nav-menu {
+                gap: 1rem;
+            }
+            
+            .section {
+                padding: 2rem;
+                margin: 1rem 0;
+            }
+            
+            .home h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Responsividade para móveis */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+            
+            .home h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho fixo com navegação -->
+    <header>
+        <div class="container">
+            <nav>
+                <!-- Logo/Nome -->
+                <div class="logo">Thiago Estevão</div>
+                <!-- Menu de navegação -->
+                <ul class="nav-menu">
+                    <li><a onclick="showSection('home')">Página Inicial</a></li>
+                    <li><a onclick="showSection('sobre')">Sobre Mim</a></li>
+                    <li><a onclick="showSection('formacao')">Formação</a></li>
+                    <li><a onclick="showSection('portfolio')">Portfólio</a></li>
+                    <li><a onclick="showSection('contato')">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main>
+        <div class="container">
+            <!-- Seção inicial/home -->
+            <div class="section home active" id="home">
+                <h1>Bem-vindo ao meu Portfólio</h1>
+                <p class="subtitle">Cientista de Dados</p>
+                <p>Olá! Eu sou Thiago, apaixonado por tecnologia e análise de dados. Este é o meu espaço para compartilhar um pouco sobre mim, minha formação e meus projetos.</p>
+            </div>
+
+            <!-- Seção Sobre Mim -->
+            <div class="section" id="sobre">
+                <h2>Sobre Mim</h2>
+                <p>Meu nome é Thiago Estevão e sou um entusiasta da tecnologia com foco em ciência de dados. Tenho 25 anos e moro em Itajaí/SC. Desde pequeno sempre fui curioso sobre como as coisas funcionam, especialmente computadores e tecnologia.</p>
+                
+                <p>Comecei oficialmente minha jornada nesta área quando me matriculei na faculdade de Ciência de Dados na Uninter, há um ano. O que mais me fascina é a possibilidade de criar soluções que podem impactar positivamente a vida das pessoas através da tecnologia.</p>
+
+                <p>Além da análise de dados, tenho uma personalidade bastante curiosa e gosto de estar sempre aprendendo algo novo. Acredito que a tecnologia é uma ferramenta poderosa para resolver problemas do mundo real.</p>
+
+                <h3>Meus Hobbies</h3>
+                <div class="hobbies">
+                    <div class="hobby-item">
+                        <h4>🎮 Games</h4>
+                        <p>Adoro jogos que envolvem estratégia e resolução de problemas</p>
+                    </div>
+                    <div class="hobby-item">
+                        <h4>📚 Leitura</h4>
+                        <p>Principalmente livros técnicos e ficção científica</p>
+                    </div>
+                    <div class="hobby-item">
+                        <h4>🏃‍♂️ Corrida</h4>
+                        <p>Mantenho o corpo ativo e a mente saudável</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção Formação -->
+            <div class="section" id="formacao">
+                <h2>Formação Educacional</h2>
+                
+                <div class="education-item">
+                    <h3>Tecnólogo em Ciência de Dados</h3>
+                    <p><strong>Instituição:</strong> Uninter</p>
+                    <p><strong>Período:</strong> 2024 - Presente</p>
+                    <p><strong>Status:</strong> Cursando</p>
+                    <p>Curso focado em análise de dados, machine learning, estatística, programação e visualização de dados. O curso abrange desde fundamentos matemáticos até aplicações práticas de inteligência artificial.</p>
+                </div>
+
+                <div class="education-item">
+                    <h3>Bacharel em Direito</h3>
+                    <p><strong>Instituição:</strong> Univali</p>
+                    <p><strong>Período:</strong> 2017 - 2021</p>
+                    <p><strong>Conclusão:</strong> Concluído</p>
+                    <p>Formação completa em Direito, desenvolvendo habilidades analíticas, argumentativas e de resolução de problemas que complementam muito bem a área de ciência de dados.</p>
+                </div>
+
+                <h3>Idiomas</h3>
+                <div class="education-item">
+                    <h4>Português</h4>
+                    <p><strong>Nível:</strong> Nativo</p>
+                </div>
+                
+                <div class="education-item">
+                    <h4>Inglês</h4>
+                    <p><strong>Nível:</strong> Avançado</p>
+                    <p>Capacidade de leitura técnica, conversação avançada e compreensão de documentações em inglês.</p>
+                </div>
+
+                <div class="education-item">
+                    <h4>Espanhol</h4>
+                    <p><strong>Nível:</strong> Intermediário</p>
+                    <p>Conhecimentos intermediários para leitura e compreensão.</p>
+                </div>
+            </div>
+
+            <!-- Seção Portfólio -->
+            <div class="section" id="portfolio">
+                <h2>Meu Portfólio</h2>
+                <p>Aqui estão alguns dos projetos que desenvolvi durante minha jornada acadêmica e pessoal. Cada projeto representa um aprendizado e uma evolução nas minhas habilidades técnicas.</p>
+
+                <div class="portfolio-grid">
+                    <div class="portfolio-item">
+                        <h3>Calculadora Web</h3>
+                        <p><strong>Tecnologias:</strong> HTML, CSS, JavaScript</p>
+                        <p><strong>Descrição:</strong> Calculadora funcional desenvolvida com JavaScript puro, incluindo operações básicas e avançadas.</p>
+                        <p><strong>Características:</strong> Interface intuitiva, histórico de cálculos, validação de entrada.</p>
+                    </div>
+
+                    <div class="portfolio-item">
+                        <h3>Jogo da Memória</h3>
+                        <p><strong>Tecnologias:</strong> HTML, CSS, JavaScript</p>
+                        <p><strong>Descrição:</strong> Jogo interativo com diferentes níveis de dificuldade, sistema de pontuação e timer.</p>
+                        <p><strong>Características:</strong> Lógica de jogo completa, animações, persistência de recordes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção Contato -->
+            <div class="section" id="contato">
+                <h2>Entre em Contato</h2>
+                <p>Gostou do meu trabalho? Tem algum projeto em mente? Ou simplesmente quer trocar uma ideia sobre tecnologia? Ficarei feliz em conversar com você!</p>
+                
+                <p>Preencha o formulário abaixo e entrarei em contato o mais breve possível. Também estou disponível nas redes sociais e por email direto.</p>
+
+                <!-- Formulário de contato -->
+                <form id="contactForm" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo *</label>
+                        <input type="text" id="nome" name="nome" required placeholder="Digite seu nome completo">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="seu.email@exemplo.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assunto">Assunto</label>
+                        <input type="text" id="assunto" name="assunto" placeholder="Assunto da mensagem">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensagem">Mensagem *</label>
+                        <textarea id="mensagem" name="mensagem" required placeholder="Digite sua mensagem aqui..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Enviar Mensagem</button>
+                </form>
+
+                <div style="margin-top: 3rem; text-align: center;">
+                    <h3>Outras formas de contato:</h3>
+                    <p><strong>Email:</strong> thiagoesbaptista@gmail.com</p>
+                    <p><strong>Telefone:</strong> (47) 9 9987-5964</p>
+                    <p><strong>LinkedIn:</strong> linkedin.com/in/thiagoesbaptista</p>
+                    <p><strong>GitHub:</strong> github.com/thiagoesbaptista</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Função para mostrar seções específicas
+        function showSection(sectionName) {
+            // Remove a classe 'active' de todas as seções
+            const allSections = document.querySelectorAll('.section');
+            allSections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Adiciona a classe 'active' na seção selecionada
+            const targetSection = document.getElementById(sectionName);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+        }
+
+        // Função para lidar com o envio do formulário
+        function handleSubmit(event) {
+            // Previne o envio padrão do formulário
+            event.preventDefault();
+            
+            // Captura os dados do formulário
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+            const assunto = document.getElementById('assunto').value;
+            const mensagem = document.getElementById('mensagem').value;
+            
+            // Validação básica
+            if (!nome.trim() || !email.trim() || !mensagem.trim()) {
+                alert('Por favor, preencha todos os campos obrigatórios.');
+                return;
+            }
+            
+            // Validação de email básica
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Por favor, insira um email válido.');
+                return;
+            }
+            
+            // Simulação de envio (em um caso real, enviaria para o servidor)
+            alert(`Obrigado ${nome}! Sua mensagem foi enviada com sucesso. Responderei em breve no email ${email}.`);
+            
+            // Limpa o formulário
+            document.getElementById('contactForm').reset();
+        }
+
+        // Adiciona efeito de scroll suave para uma melhor experiência
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mostra a seção home por padrão
+            showSection('home');
+            
+            // Adiciona listener para links do menu
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    // Remove classe ativa de todos os links
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    // Adiciona classe ativa ao link clicado
+                    this.classList.add('active');
+                });
+            });
+        });
+
+        // Adiciona validação em tempo real nos campos do formulário
+        document.getElementById('nome').addEventListener('input', function() {
+            if (this.value.length < 2) {
+                this.style.borderColor = '#dc3545';
+            } else {
+                this.style.borderColor = '#28a745';
+            }
+        });
+
+        document.getElementById('email').addEventListener('input', function() {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(this.value)) {
+                this.style.borderColor = '#dc3545';
+            } else {
+                this.style.borderColor = '#28a745';
+            }
+        });
+
+        document.getElementById('mensagem').addEventListener('input', function() {
+            if (this.value.length < 10) {
+                this.style.borderColor = '#dc3545';
+            } else {
+                this.style.borderColor = '#28a745';
+            }
+        });
+    </script>
+</body>
+</html>
